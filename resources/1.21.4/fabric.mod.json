@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "invisible_inventory_skin",
+  "version": "1.0.0+1.21.4",
+  "name": "Invisible Inventory Skin",
+  "description": "Replaces your Minecraft player preview in the inventory with a black area so your skin stays hidden. Press U to toggle. Made by testmaster7. discord.gg/1989xcpvp",
+  "authors": [
+    "testmaster7"
+  ],
+  "contact": {
+    "homepage": "https://github.com/testmaster7/Invisible-Inventory-Skin",
+    "sources": "https://github.com/testmaster7/Invisible-Inventory-Skin",
+    "issues": "https://github.com/testmaster7/Invisible-Inventory-Skin/issues",
+    "discord": "https://discord.gg/1989xcpvp"
+  },
+  "environment": "client",
+  "icon": "assets/invisible_inventory_skin/icon.png",
+  "entrypoints": {
+    "client": [
+      "io.github.testmaster7.invisible.InvisibleInventorySkin"
+    ]
+  },
+  "mixins": [
+    "invisible_inventory_skin.mixins.json"
+  ],
+  "depends": {
+    "minecraft": "=1.21.4",
+    "fabricloader": ">=0.20.1",
+    "fabric-api": "*",
+    "java": ">=21"
+  }
+}

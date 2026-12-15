@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "io.github.testmaster7.invisible.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["InventoryPreviewMixin", "InventoryKeyMixin", "RecipeSearchAccessor"],
+  "injectors": {"defaultRequire": 1}
+}
