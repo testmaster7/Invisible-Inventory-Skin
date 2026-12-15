@@ -5,7 +5,7 @@ import net.minecraft.client.KeyboardHandler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
 import net.minecraft.client.input.KeyEvent;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -17,11 +17,11 @@ abstract class InventoryKeyMixin {
     @Inject(method = "keyPress", at = @At("HEAD"), cancellable = true)
     private void invisibleInventorySkin$toggle(long window, int action, KeyEvent event, CallbackInfo callback) {
         Minecraft client = Minecraft.getInstance();
-        if (action != GLFW.GLFW_PRESS || window != client.getWindow().handle()
-            || !InvisibleInventorySkin.isInventory(client.screen)
+        if (action != InputConstants.PRESS || window != client.getWindow().handle()
+            || !InvisibleInventorySkin.isInventory(client.gui.screen())
             || !InvisibleInventorySkin.toggleKey().matches(event)) return;
 
-        for (var child : client.screen.children()) {
+        for (var child : client.gui.screen().children()) {
             if (child instanceof RecipeBookComponent<?> book && book.isVisible()) {
                 var search = ((RecipeSearchAccessor) book).invisibleInventorySkin$getSearchBox();
                 if (search != null && search.isFocused()) return;

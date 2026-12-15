@@ -3,14 +3,14 @@ package io.github.testmaster7.invisible;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
@@ -27,8 +27,8 @@ public final class InvisibleInventorySkin implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         hidden = !Files.exists(VISIBLE_MARKER);
-        toggle = KeyBindingHelper.registerKeyBinding(new KeyMapping(
-            "key." + ID + ".toggle", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_U,
+        toggle = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+            "key." + ID + ".toggle", InputConstants.Type.KEYBOARD, InputConstants.KEY_U,
             KeyMapping.Category.register(Identifier.fromNamespaceAndPath(ID, "controls"))));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (toggle.consumeClick()) {
